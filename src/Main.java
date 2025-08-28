@@ -174,10 +174,16 @@ public class Main {
      * @return результат (double) деления a на b
      */
     public static Double safeDivide(int a, int b) {
-        if (b == 0) {
-            throw new ArithmeticException("Деление на ноль запрещено");
+        try {
+            if (b == 0) {
+                throw new ArithmeticException("Деление на ноль запрещено");
+            }
+            return (double) a / (double) b;
         }
-        return (double) a / (double) b;
+        catch (ArithmeticException e) {
+            System.out.println("Деление на ноль запрещено");
+            return null;
+        }
     }
 
     /**
